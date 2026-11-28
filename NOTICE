@@ -1,0 +1,56 @@
+Did Perth's new train lines bring the city closer? The trip to Perth Station, 2022 and 2026
+The morning trip to Perth Station on two timetables: Wednesday 21 September 2022 and Wednesday 2 December 2026.
+Copyright 2026 Craig Muldoon. Made with Plotlay (https://www.getplotlay.com).
+
+This repository contains code, data we made, and data from the sources below.
+
+CODE
+  The notebook, the scripts and the Power BI project (its Power Query, DAX and report files) are licensed under the
+  MIT licence (LICENSE).
+
+DATA (data/)
+  The travel times are derived from the OpenStreetMap walking network, which is under the Open Database Licence, so
+  the files derived from it stay under the ODbL: data/ is licensed under the Open Database Licence 1.0
+  (LICENSE-DATA), and if you publicly use a database made from it, offer that database under the ODbL too. The
+  exception is data/suburbs.geojson, the ABS's outlines simplified, which stays under Creative Commons Attribution
+  4.0. The timetable and Census contents keep the credits below. Please credit: "Perth's new lines and the trip to
+  the city: Plotlay (getplotlay.com), from OpenStreetMap contributors, Public Transport Authority of Western
+  Australia timetable data and ABS 2021 Census data".
+
+VISUALS (visuals/)
+  The figures are drawn by the notebook from data/ (Produced Works). They are licensed under Creative Commons
+  Attribution 4.0 International. Keep this credit with them: "Plotlay (getplotlay.com). Walking network: (c)
+  OpenStreetMap contributors, ODbL. Timetables: Public Transport Authority of Western Australia, free of charge from
+  the Transperth website. Residents and suburbs: ABS, CC BY 4.0."
+
+UPSTREAM SOURCES AND CHANGES
+  Public Transport Authority of Western Australia, GTFS timetable data. The timetable data is available free of
+    charge from the Transperth website, under the Public Transport Authority's data licence.
+    The feed of 15 September 2022 as archived by the Internet Archive:
+    https://web.archive.org/web/20220915052907/https://www.transperth.wa.gov.au/TimetablePDFs/GoogleTransit/Production/google_transit.zip
+    and the feed of 26 November 2026. Read for Wednesday 21 September 2022 and Wednesday 2 December 2026
+    (scripts/download_feeds.sh). Changes: trips running between 06:00 and 10:15 on each day kept and routed over by
+    us; train running times and trip counts by line summarised in data/. The timetables themselves are not copied
+    here. Only the Authority's name is used; no logo or trade mark of the Authority or of Transperth is used.
+
+  OpenStreetMap: (c) OpenStreetMap contributors, Open Database Licence 1.0, https://www.openstreetmap.org/copyright.
+    The walking network: walkable ways (footways, paths, steps, residential streets and others, not foot or access
+    no or private). Changes: routed over by us; the ways themselves are not copied here.
+
+  Australian Bureau of Statistics: 2021 Census mesh block counts (persons usually resident) and ASGS Edition 3
+    suburbs and localities. Creative Commons Attribution 4.0. Changes: each mesh block's residents spread evenly over
+    the 150 m cells inside it and summed by class of change and by suburb; the suburb outlines simplified.
+
+POWER BI MAP CONTEXT
+  The Shape Map in powerbi/ draws suburbs and localities round the change in a pale ground tone, generalised
+  (Australian Bureau of Statistics, ASGS Edition 3, Suburbs and Localities 2021, CC BY 4.0).
+
+NOT INCLUDED
+  The GTFS timetables (scripts/download_feeds.sh downloads both), the OpenStreetMap extract and the mesh blocks.
+  Plotlay's engine, which scripts/run.mjs needs, is not published as code and is not here. No real-time, patronage
+  or crowding data. No imagery. This is independent work using open data, not endorsed by the Public Transport
+  Authority of Western Australia, METRONET, the Australian Bureau of Statistics or the OpenStreetMap Foundation.
+
+THIRD-PARTY SOFTWARE
+  The notebook uses pandas, GeoPandas, Shapely, pyproj and Matplotlib (installed from python/requirements.txt, each
+  under its own licence).

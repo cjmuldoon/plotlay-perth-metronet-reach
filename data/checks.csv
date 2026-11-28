@@ -1,0 +1,7 @@
+case,case_name,within45_2022,within45_2026,change,newly_within,no_longer,trips_2022,trips_2026
+arrive_08_09,Arriving at Perth Station 08:00 to 09:00 (the showcase),658698,559743,-98955,21889,120844,6027,7460
+arrive_07_09,Arriving 07:00 to 09:00,696301,584000,-112301,20101,132403,6027,7460
+leave_07_09,Leaving Perth Station 07:00 to 09:00,752370,748603,-3767,47779,51547,6027,7460
+trains_only,"Arriving 08:00 to 09:00, trains only",231392,231894,502,13527,13025,349,443
+buses_only,"Arriving 08:00 to 09:00, buses only",328934,298854,-30080,7785,37865,5651,6990
+best_trip,"Arriving 08:00 to 09:00, the best trip instead of the median",951515,783696,-167819,23079,190897,6027,7460

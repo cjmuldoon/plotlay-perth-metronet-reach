@@ -1,0 +1,70 @@
+table Within
+	lineageTag: 37bac6dc-e4f4-6277-d89b-fa3003e2e39b
+
+	/// Residents within 45 minutes of Perth Station, 21 September 2022 timetable
+	measure 'Within 45 in 2022' = CALCULATE ( SUM ( Within[residents_2022] ), Within[minutes] = 45 )
+		formatString: #,0
+		lineageTag: f11d68fa-e77d-5307-3a71-31733ae059e1
+
+	/// Residents within 45 minutes of Perth Station, 2 December 2026 timetable
+	measure 'Within 45 in 2026' = CALCULATE ( SUM ( Within[residents_2026] ), Within[minutes] = 45 )
+		formatString: #,0
+		lineageTag: 80e6f335-7045-8302-6205-c7587adf3e8e
+
+	column minutes
+		dataType: int64
+		formatString: 0
+		lineageTag: 8cf99a1c-4117-667a-ea61-c89e6a910c8c
+		summarizeBy: none
+		sourceColumn: minutes
+
+		annotation SummarizationSetBy = Automatic
+
+	column residents_2022
+		dataType: int64
+		formatString: #,0
+		lineageTag: 015fb45c-c0a1-58fb-76ee-d09d79112b6d
+		summarizeBy: none
+		sourceColumn: residents_2022
+
+		annotation SummarizationSetBy = Automatic
+
+	column residents_2026
+		dataType: int64
+		formatString: #,0
+		lineageTag: 8a5f46c3-288b-c819-75ec-a35473833476
+		summarizeBy: none
+		sourceColumn: residents_2026
+
+		annotation SummarizationSetBy = Automatic
+
+	column km2_2022
+		dataType: double
+		formatString: #,0.0
+		lineageTag: 9e129051-d2b7-e4de-e561-21be9920de4a
+		summarizeBy: none
+		sourceColumn: km2_2022
+
+		annotation SummarizationSetBy = Automatic
+
+	column km2_2026
+		dataType: double
+		formatString: #,0.0
+		lineageTag: aed3eac3-6d60-d132-a01e-5b71e8c0555d
+		summarizeBy: none
+		sourceColumn: km2_2026
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Within = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(GetFile("within.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Kept = Table.SelectColumns(Promoted, {"minutes", "residents_2022", "residents_2026", "km2_2022", "km2_2026"}),
+				    Typed = Table.TransformColumnTypes(Kept, {{"minutes", Int64.Type}, {"residents_2022", Int64.Type}, {"residents_2026", Int64.Type}, {"km2_2022", type number}, {"km2_2026", type number}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

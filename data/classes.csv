@@ -1,0 +1,12 @@
+key,class,minutes_slower,step,km2,residents
+LOST,No longer within 60 min,40,5,122.31,216696
+S20,20 min or more slower,40,4,0,0
+S10,10 to 20 min slower,15,3,6.5,13057
+S05,5 to 10 min slower,7.5,2,160.83,305598
+S02,2 to 5 min slower,3.5,1,216.77,424495
+SAME,About the same (within 1 min),0,0,140.22,267628
+Q02,2 to 5 min quicker,-3.5,-1,36.41,74241
+Q05,5 to 10 min quicker,-7.5,-2,8.3,16330
+Q10,10 to 20 min quicker,-15,-3,8.62,14087
+Q20,20 min or more quicker,-40,-4,0.88,677
+GAIN,Now within 60 min,-40,-5,20.52,20415

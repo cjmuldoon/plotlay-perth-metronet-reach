@@ -1,0 +1,82 @@
+table Classes
+	lineageTag: e9878b48-54d2-9907-1461-49f695cb1cfb
+
+	/// Where the class sits on the red (slower) to blue (quicker) scale; colours the map
+	measure 'Colour value' = SWITCH ( MIN ( Classes[step] ), 5, 10, 4, 9, 3, 8, 2, 6.5, 1, 4.5, 0, 0, -1, -4.5, -2, -6.5, -3, -8, -4, -9, -5, -10 )
+		formatString: 0.0
+		lineageTag: c469c865-b6b0-1c21-c6ac-5af7bc616990
+
+	/// Residents in the class of change (2021 Census)
+	measure 'Class residents' = SUM ( Classes[residents] )
+		formatString: #,0
+		lineageTag: 6e21362b-3180-a77d-2bb0-d190cec83893
+
+	/// km² in the class of change
+	measure 'Class area' = SUM ( Classes[km2] )
+		formatString: #,0.00
+		lineageTag: fe755ce1-d96d-7761-afb3-216d0b298989
+
+	column key
+		dataType: string
+		lineageTag: 0dcb74e9-70b4-6cb6-2aa6-af3201b7ce57
+		summarizeBy: none
+		sourceColumn: key
+
+		annotation SummarizationSetBy = Automatic
+
+	column class
+		dataType: string
+		lineageTag: 0059cb09-10d8-986b-7037-98972ee43e91
+		summarizeBy: none
+		sourceColumn: class
+
+		annotation SummarizationSetBy = Automatic
+
+	column minutes_slower
+		dataType: int64
+		formatString: 0
+		lineageTag: 733f756c-c4a0-ce10-7eee-0cf3982c48f0
+		summarizeBy: none
+		sourceColumn: minutes_slower
+
+		annotation SummarizationSetBy = Automatic
+
+	column step
+		dataType: int64
+		formatString: 0
+		lineageTag: bd6e7af8-1c42-aac6-749e-d223fe61c7ea
+		summarizeBy: none
+		sourceColumn: step
+
+		annotation SummarizationSetBy = Automatic
+
+	column km2
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 365abb86-e51e-8f79-8c4e-8633af42f0ca
+		summarizeBy: none
+		sourceColumn: km2
+
+		annotation SummarizationSetBy = Automatic
+
+	column residents
+		dataType: int64
+		formatString: #,0
+		lineageTag: 2fedd744-33fd-0c99-4cf7-dbce9911c7fd
+		summarizeBy: none
+		sourceColumn: residents
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Classes = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(GetFile("classes.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Kept = Table.SelectColumns(Promoted, {"key", "class", "minutes_slower", "step", "km2", "residents"}),
+				    Typed = Table.TransformColumnTypes(Kept, {{"key", type text}, {"class", type text}, {"minutes_slower", Int64.Type}, {"step", Int64.Type}, {"km2", type number}, {"residents", Int64.Type}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

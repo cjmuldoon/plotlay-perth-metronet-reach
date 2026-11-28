@@ -1,0 +1,86 @@
+table Checks
+	lineageTag: f5515010-1d7e-06e7-8cb9-994ebea0a379
+
+	/// Residents newly within 45 minutes of Perth Station in 2026, arriving 08:00 to 09:00
+	measure 'Newly within 45' = CALCULATE ( SUM ( Checks[newly_within] ), Checks[case] = "arrive_08_09" )
+		formatString: #,0
+		lineageTag: b0a95b5f-55aa-52dd-b255-874fef50cdb4
+
+	/// Residents within 45 minutes in 2022 and not in 2026, arriving 08:00 to 09:00
+	measure 'No longer within 45' = CALCULATE ( SUM ( Checks[no_longer] ), Checks[case] = "arrive_08_09" )
+		formatString: #,0
+		lineageTag: 6f903a45-b6d0-78d2-dcd0-9f576c0d524c
+
+	column case
+		dataType: string
+		lineageTag: 90d64335-b50a-fcc8-2ae0-c6e1913648d8
+		summarizeBy: none
+		sourceColumn: case
+
+		annotation SummarizationSetBy = Automatic
+
+	column case_name
+		dataType: string
+		lineageTag: 04326c18-4643-0837-6a5b-948dd7333fc7
+		summarizeBy: none
+		sourceColumn: case_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column within45_2022
+		dataType: int64
+		formatString: #,0
+		lineageTag: 169e4240-7b8a-c6a1-905e-2fb76114e0fd
+		summarizeBy: none
+		sourceColumn: within45_2022
+
+		annotation SummarizationSetBy = Automatic
+
+	column within45_2026
+		dataType: int64
+		formatString: #,0
+		lineageTag: bee8c0bd-bf84-c18d-ae2b-6dcbc05d9297
+		summarizeBy: none
+		sourceColumn: within45_2026
+
+		annotation SummarizationSetBy = Automatic
+
+	column change
+		dataType: int64
+		formatString: #,0
+		lineageTag: 10c71fc2-4dec-1415-fda7-28fdfec8461c
+		summarizeBy: none
+		sourceColumn: change
+
+		annotation SummarizationSetBy = Automatic
+
+	column newly_within
+		dataType: int64
+		formatString: #,0
+		lineageTag: 512c3adb-aba7-0555-26b9-b5d2a7e54589
+		summarizeBy: none
+		sourceColumn: newly_within
+
+		annotation SummarizationSetBy = Automatic
+
+	column no_longer
+		dataType: int64
+		formatString: #,0
+		lineageTag: 913c408d-2496-d7e5-7421-4526a1dec296
+		summarizeBy: none
+		sourceColumn: no_longer
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Checks = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(GetFile("checks.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Kept = Table.SelectColumns(Promoted, {"case", "case_name", "within45_2022", "within45_2026", "change", "newly_within", "no_longer"}),
+				    Typed = Table.TransformColumnTypes(Kept, {{"case", type text}, {"case_name", type text}, {"within45_2022", Int64.Type}, {"within45_2026", Int64.Type}, {"change", Int64.Type}, {"newly_within", Int64.Type}, {"no_longer", Int64.Type}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

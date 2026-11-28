@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "name": "acab5e93da56146445da",
+  "position": {
+    "x": 40,
+    "y": 1020,
+    "z": 99,
+    "height": 58,
+    "width": 1840,
+    "tabOrder": 99
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Timetables: Public Transport Authority of Western Australia GTFS of 15 September 2022 and 26 November 2026, available free of charge from the Transperth website. Walking network © OpenStreetMap contributors (ODbL). Residents and suburbs: ABS 2021 Census and ASGS Edition 3 (CC BY 4.0). Timetables as scheduled, not real trips. Independent work, not endorsed by the Public Transport Authority, METRONET or the ABS. Made with Plotlay (getplotlay.com).",
+                    "textStyle": {
+                      "fontSize": "9pt",
+                      "color": "#5b6573",
+                      "fontFamily": "Segoe UI"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

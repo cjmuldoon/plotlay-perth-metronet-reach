@@ -1,0 +1,523 @@
+{
+ "made": "2026-11-28",
+ "place": {
+  "name": "Perth Station",
+  "ll": [
+   -31.9509,
+   115.86
+  ]
+ },
+ "window": {
+  "direction": "to",
+  "from": "08:00",
+  "to": "09:00",
+  "step_min": 1,
+  "stat": "median",
+  "bands": [
+   15,
+   30,
+   45,
+   60
+  ],
+  "cell_m": 150,
+  "walker": "adult, 5.1 km/h",
+  "walk_max_m": 1200,
+  "transfers": 3,
+  "walking": "OpenStreetMap walkable ways, 32,581 km"
+ },
+ "before": {
+  "feed": "2022-09-15",
+  "day": "2022-09-21",
+  "kind": "gtfs",
+  "approx": false,
+  "date": "2022-09-21",
+  "from": "06:00",
+  "to": "10:15",
+  "stops": 14019,
+  "routes": 358,
+  "modes": {
+   "bus": 347,
+   "train": 10,
+   "ferry": 1
+  },
+  "patterns": 1923,
+  "trips": 6027,
+  "stop_times": 186452,
+  "feeds": [
+   "Public Transport Authority of WA"
+  ],
+  "train_trips": {
+   "Joondalup Line": 83,
+   "Mandurah Line": 84,
+   "Fremantle Line": 49,
+   "Armadale Line": 44,
+   "Australind": 2,
+   "MerredinLink": 1,
+   "AvonLink": 1,
+   "Midland Line": 47,
+   "Thornlie Line": 36,
+   "Prospector": 2
+  }
+ },
+ "after": {
+  "feed": "2026-11-26",
+  "day": "2026-12-02",
+  "kind": "gtfs",
+  "approx": false,
+  "date": "2026-12-02",
+  "from": "06:00",
+  "to": "10:15",
+  "stops": 14654,
+  "routes": 389,
+  "modes": {
+   "train": 12,
+   "bus": 376,
+   "ferry": 1
+  },
+  "patterns": 2274,
+  "trips": 7460,
+  "stop_times": 214079,
+  "feeds": [
+   "Public Transport Authority of WA"
+  ],
+  "train_trips": {
+   "Australind": 2,
+   "Prospector": 2,
+   "Yanchep Line": 87,
+   "Mandurah Line": 88,
+   "Fremantle Line": 45,
+   "Thornlie-Cockburn Line": 38,
+   "Armadale Line": 43,
+   "AvonLink": 1,
+   "MerredinLink": 1,
+   "Midland Line": 45,
+   "Airport Line": 46,
+   "Ellenbrook Line": 45
+  }
+ },
+ "residents_total": 2116396,
+ "stats": {
+  "km2_before": 700.8,
+  "km2_after": 599,
+  "km2_lost": 122.31,
+  "km2_gained": 20.52,
+  "km2_slower": 506.41,
+  "km2_quicker": 74.72,
+  "km2_same": 140.22,
+  "mean_change_min": 2.4,
+  "cell_m": 150,
+  "minutes": 60,
+  "note": "Change in whole minutes of the median trip. A place within 60 min before and not after counts as slower by at least 60 min less its time before."
+ },
+ "classes": [
+  {
+   "key": "LOST",
+   "name": "No longer within 60 min",
+   "minutes_slower": 40,
+   "km2": 122.31,
+   "people": 216696
+  },
+  {
+   "key": "S20",
+   "name": "20 min or more slower",
+   "minutes_slower": 40,
+   "km2": 0,
+   "people": 0
+  },
+  {
+   "key": "S10",
+   "name": "10 to 20 min slower",
+   "minutes_slower": 15,
+   "km2": 6.5,
+   "people": 13057
+  },
+  {
+   "key": "S05",
+   "name": "5 to 10 min slower",
+   "minutes_slower": 7.5,
+   "km2": 160.83,
+   "people": 305598
+  },
+  {
+   "key": "S02",
+   "name": "2 to 5 min slower",
+   "minutes_slower": 3.5,
+   "km2": 216.77,
+   "people": 424495
+  },
+  {
+   "key": "SAME",
+   "name": "About the same (within 1 min)",
+   "minutes_slower": 0,
+   "km2": 140.22,
+   "people": 267628
+  },
+  {
+   "key": "Q02",
+   "name": "2 to 5 min quicker",
+   "minutes_slower": -3.5,
+   "km2": 36.41,
+   "people": 74241
+  },
+  {
+   "key": "Q05",
+   "name": "5 to 10 min quicker",
+   "minutes_slower": -7.5,
+   "km2": 8.3,
+   "people": 16330
+  },
+  {
+   "key": "Q10",
+   "name": "10 to 20 min quicker",
+   "minutes_slower": -15,
+   "km2": 8.62,
+   "people": 14087
+  },
+  {
+   "key": "Q20",
+   "name": "20 min or more quicker",
+   "minutes_slower": -40,
+   "km2": 0.88,
+   "people": 677
+  },
+  {
+   "key": "GAIN",
+   "name": "Now within 60 min",
+   "minutes_slower": -40,
+   "km2": 20.52,
+   "people": 20415
+  }
+ ],
+ "within_before": [
+  {
+   "minutes": 15,
+   "km2": 5.7,
+   "people": 17832
+  },
+  {
+   "minutes": 30,
+   "km2": 71.4,
+   "people": 175065
+  },
+  {
+   "minutes": 45,
+   "km2": 320.4,
+   "people": 658698
+  },
+  {
+   "minutes": 60,
+   "km2": 700.8,
+   "people": 1332808
+  }
+ ],
+ "within_after": [
+  {
+   "minutes": 15,
+   "km2": 5.6,
+   "people": 17490
+  },
+  {
+   "minutes": 30,
+   "km2": 65.3,
+   "people": 163614
+  },
+  {
+   "minutes": 45,
+   "km2": 272.2,
+   "people": 559743
+  },
+  {
+   "minutes": 60,
+   "km2": 599,
+   "people": 1136527
+  }
+ ],
+ "people": {
+  "total": 2116396,
+  "slower": 959846,
+  "slower_5": 535351,
+  "slower_10": 229753,
+  "quicker": 125750,
+  "same": 267628,
+  "lost": 216696
+ },
+ "at45": {
+  "gained": 21889,
+  "lost": 120844,
+  "both": 537854
+ },
+ "most_quickened": [
+  {
+   "suburb": "Morley",
+   "residents": 22351,
+   "residents_slower": 351,
+   "before_min": 51,
+   "after_min": 44.9,
+   "change_min": -6.5,
+   "at_least": true
+  },
+  {
+   "suburb": "Ellenbrook",
+   "residents": 24666,
+   "residents_slower": 0,
+   "before_min": null,
+   "after_min": null,
+   "change_min": -6.3,
+   "at_least": true
+  },
+  {
+   "suburb": "Noranda",
+   "residents": 7986,
+   "residents_slower": 1280,
+   "before_min": 54.7,
+   "after_min": 50.8,
+   "change_min": -6,
+   "at_least": true
+  },
+  {
+   "suburb": "Kiara",
+   "residents": 1763,
+   "residents_slower": 315,
+   "before_min": 50.6,
+   "after_min": 46.4,
+   "change_min": -4.4,
+   "at_least": true
+  },
+  {
+   "suburb": "Maylands",
+   "residents": 13075,
+   "residents_slower": 0,
+   "before_min": 30.8,
+   "after_min": 26.8,
+   "change_min": -4.1,
+   "at_least": false
+  },
+  {
+   "suburb": "Beechboro",
+   "residents": 9076,
+   "residents_slower": 2479,
+   "before_min": 53.3,
+   "after_min": 51.1,
+   "change_min": -4.1,
+   "at_least": true
+  },
+  {
+   "suburb": "Redcliffe",
+   "residents": 5032,
+   "residents_slower": 78,
+   "before_min": 49.3,
+   "after_min": 46.1,
+   "change_min": -3.6,
+   "at_least": true
+  },
+  {
+   "suburb": "Brabham",
+   "residents": 8627,
+   "residents_slower": 624,
+   "before_min": 58.8,
+   "after_min": 54.8,
+   "change_min": -3.4,
+   "at_least": true
+  },
+  {
+   "suburb": "Bayswater",
+   "residents": 15271,
+   "residents_slower": 387,
+   "before_min": 34.5,
+   "after_min": 31.4,
+   "change_min": -3.1,
+   "at_least": false
+  },
+  {
+   "suburb": "Dalkeith",
+   "residents": 4328,
+   "residents_slower": 0,
+   "before_min": 46.4,
+   "after_min": 43.6,
+   "change_min": -2.8,
+   "at_least": false
+  },
+  {
+   "suburb": "Lathlain",
+   "residents": 3690,
+   "residents_slower": 0,
+   "before_min": 29.5,
+   "after_min": 26.9,
+   "change_min": -2.6,
+   "at_least": false
+  },
+  {
+   "suburb": "Bennett Springs",
+   "residents": 5942,
+   "residents_slower": 1943,
+   "before_min": 56,
+   "after_min": 54.8,
+   "change_min": -2.4,
+   "at_least": true
+  },
+  {
+   "suburb": "Rivervale",
+   "residents": 10687,
+   "residents_slower": 0,
+   "before_min": 33.8,
+   "after_min": 31.6,
+   "change_min": -2.2,
+   "at_least": false
+  },
+  {
+   "suburb": "Caversham",
+   "residents": 7436,
+   "residents_slower": 87,
+   "before_min": 55.5,
+   "after_min": 53.6,
+   "change_min": -2.1,
+   "at_least": true
+  },
+  {
+   "suburb": "Burswood",
+   "residents": 2789,
+   "residents_slower": 3,
+   "before_min": 27.3,
+   "after_min": 25.3,
+   "change_min": -2,
+   "at_least": false
+  }
+ ],
+ "most_slowed": [
+  {
+   "suburb": "Riverton",
+   "residents": 6047,
+   "residents_slower": 5802,
+   "before_min": 43.7,
+   "after_min": 52.6,
+   "change_min": 8.8,
+   "at_least": false
+  },
+  {
+   "suburb": "Aubin Grove",
+   "residents": 6804,
+   "residents_slower": 5600,
+   "before_min": 45.8,
+   "after_min": 53.8,
+   "change_min": 7.9,
+   "at_least": true
+  },
+  {
+   "suburb": "Shelley",
+   "residents": 4736,
+   "residents_slower": 4642,
+   "before_min": 46,
+   "after_min": 53.6,
+   "change_min": 7.7,
+   "at_least": true
+  },
+  {
+   "suburb": "Hammond Park",
+   "residents": 6991,
+   "residents_slower": 5379,
+   "before_min": 45,
+   "after_min": 52.4,
+   "change_min": 7.3,
+   "at_least": true
+  },
+  {
+   "suburb": "Parkwood",
+   "residents": 5992,
+   "residents_slower": 5955,
+   "before_min": 50.5,
+   "after_min": 58.3,
+   "change_min": 7.2,
+   "at_least": true
+  },
+  {
+   "suburb": "Willetton",
+   "residents": 19235,
+   "residents_slower": 18728,
+   "before_min": 42.8,
+   "after_min": 49.5,
+   "change_min": 6.7,
+   "at_least": true
+  },
+  {
+   "suburb": "Ferndale",
+   "residents": 4514,
+   "residents_slower": 4468,
+   "before_min": 49.4,
+   "after_min": 55.6,
+   "change_min": 6.5,
+   "at_least": true
+  },
+  {
+   "suburb": "Willagee",
+   "residents": 5429,
+   "residents_slower": 4127,
+   "before_min": 49.1,
+   "after_min": 55.5,
+   "change_min": 6.5,
+   "at_least": false
+  },
+  {
+   "suburb": "Wandi",
+   "residents": 4303,
+   "residents_slower": 3229,
+   "before_min": 49.6,
+   "after_min": 59.6,
+   "change_min": 6.4,
+   "at_least": true
+  },
+  {
+   "suburb": "Lynwood",
+   "residents": 3541,
+   "residents_slower": 3377,
+   "before_min": 50.3,
+   "after_min": 56.7,
+   "change_min": 6.3,
+   "at_least": true
+  },
+  {
+   "suburb": "Sorrento",
+   "residents": 7748,
+   "residents_slower": 7506,
+   "before_min": 50.7,
+   "after_min": 57.4,
+   "change_min": 6.1,
+   "at_least": true
+  },
+  {
+   "suburb": "Bicton",
+   "residents": 6964,
+   "residents_slower": 6572,
+   "before_min": 45.9,
+   "after_min": 52,
+   "change_min": 6,
+   "at_least": true
+  },
+  {
+   "suburb": "Greenwood",
+   "residents": 9894,
+   "residents_slower": 8483,
+   "before_min": 45,
+   "after_min": 51,
+   "change_min": 6,
+   "at_least": false
+  },
+  {
+   "suburb": "Wilson",
+   "residents": 6488,
+   "residents_slower": 6306,
+   "before_min": 46,
+   "after_min": 51.8,
+   "change_min": 6,
+   "at_least": true
+  },
+  {
+   "suburb": "Duncraig",
+   "residents": 16018,
+   "residents_slower": 13039,
+   "before_min": 41.1,
+   "after_min": 46.8,
+   "change_min": 5.7,
+   "at_least": true
+  }
+ ]
+}
