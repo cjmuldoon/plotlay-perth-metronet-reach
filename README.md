@@ -22,7 +22,7 @@ Each suburb's figure is the average over its residents (2021 Census, by mesh blo
 
 | Quicker | Residents | 2022 (min) | 2026 (min) | Change (min) |
 |---|---:|---:|---:|---:|
-| Morley | 22,351 | 51.0 | 44.9 | **−6.5** |
+| Morley | 22,351 | 51.0 | 44.9 | at least **−6.5** |
 | Noranda | 7,986 | 54.7 | 50.8 | **−6.0** |
 | Kiara | 1,763 | 50.6 | 46.4 | **−4.4** |
 | Maylands | 13,075 | 30.8 | 26.8 | **−4.1** |
@@ -42,6 +42,8 @@ The slower ones are mostly south of the river, where the buses that ran to Eliza
 | Willagee | 5,429 | 49.1 | 55.5 | **+6.5** |
 | Wandi | 4,303 | 49.6 | 59.6 | **+6.4** |
 | Lynwood | 3,541 | 50.3 | 56.7 | **+6.3** |
+
+The 2022 and 2026 columns take the residents within 60 minutes in both years. The change also takes those within 60 minutes in only one of them, counting the other year as 60. Where that applies (`at_least` in [`data/suburbs.csv`](data/suburbs.csv)) it is the least the trip changed by, and it can differ from the two columns, as Morley's 6.5 minutes does from 51.0 to 44.9.
 
 "Over 60": most of the suburb is more than an hour away that year. Every suburb with at least 200 residents is in [`data/suburbs.csv`](data/suburbs.csv).
 
